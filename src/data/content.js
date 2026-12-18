@@ -90,7 +90,7 @@ export const projects = [
     ],
     tech: ['Python', 'FastAPI', 'Streamlit', 'Gemini API'],
     github: '', // ← ADD GITHUB REPO URL
-    demo: '', //   ← ADD LIVE DEMO URL
+    demo: 'https://symptomai-web.vercel.app/',
   },
   {
     title: 'ClearSignal',
