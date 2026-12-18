@@ -25,7 +25,7 @@ export function SocialLinks({ includeEmail = false, className = '' }) {
             title={label}
             {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
             onClick={() => trackEvent('link_click', label)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-accent-ring hover:text-accent"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface/60 text-muted transition-all hover:-translate-y-0.5 hover:border-accent-ring hover:text-accent"
           >
             <Icon size={18} aria-hidden="true" />
           </a>

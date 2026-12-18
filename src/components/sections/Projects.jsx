@@ -10,17 +10,21 @@ import { GithubIcon } from '../ui/BrandIcons';
 
 const icons = { bot: Bot, clinic: Stethoscope, shield: ShieldCheck };
 
+// Each featured card gets its own soft color wash so the stack reads as distinct pieces of work.
+const washes = [
+  'bg-[radial-gradient(120%_90%_at_10%_0%,var(--accent-soft),transparent_60%),radial-gradient(90%_80%_at_100%_100%,rgb(95_122_99/0.16),transparent_60%)]',
+  'bg-[radial-gradient(120%_90%_at_90%_0%,rgb(95_122_99/0.2),transparent_60%),radial-gradient(90%_80%_at_0%_100%,var(--accent-soft),transparent_60%)]',
+  'bg-[radial-gradient(120%_100%_at_50%_0%,var(--accent-soft),transparent_65%),radial-gradient(80%_70%_at_0%_100%,rgb(180_140_60/0.14),transparent_60%)]',
+];
+
 function ProjectLink({ href, label, Icon, trackAs }) {
   if (!hasLink(href)) {
     return (
-      <span
-        className="inline-flex items-center gap-1.5 text-sm text-subtle"
-        title={`${label} link coming soon`}
-      >
+      <span className="inline-flex items-center gap-1.5 text-sm text-subtle" title={`${label} link coming soon`}>
         <Icon size={15} aria-hidden="true" />
         {label}
         <span className="sr-only">:</span>
-        <span className="rounded border border-dashed border-line-strong px-1.5 py-px font-mono text-[10px] tracking-wide uppercase">
+        <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[10px] font-medium tracking-wide uppercase">
           Coming soon
         </span>
       </span>
@@ -32,11 +36,15 @@ function ProjectLink({ href, label, Icon, trackAs }) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackEvent('project_click', trackAs)}
-      className="inline-flex items-center gap-1.5 text-sm font-medium text-fg transition-colors hover:text-accent"
+      className="group/link inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-fg transition-all hover:border-accent hover:bg-accent hover:text-bg"
     >
       <Icon size={15} aria-hidden="true" />
       {label}
-      <ArrowUpRight size={14} aria-hidden="true" />
+      <ArrowUpRight
+        size={14}
+        className="transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+        aria-hidden="true"
+      />
       <span className="sr-only">(opens in a new tab)</span>
     </a>
   );
@@ -45,36 +53,46 @@ function ProjectLink({ href, label, Icon, trackAs }) {
 function ProjectCard({ project, index }) {
   const Icon = icons[project.icon] ?? Bot;
   return (
-    <Card as="article" className="group relative flex h-full flex-col overflow-hidden">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-      <div className="flex items-start justify-between border-b border-line bg-gradient-to-b from-surface-2 to-surface p-6">
-        <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-accent-soft text-accent">
-          <Icon size={20} aria-hidden="true" />
-        </span>
-        <span className="font-mono text-xs text-subtle">{String(index + 1).padStart(2, '0')}</span>
+    <Card as="article" className="group grid overflow-hidden lg:min-h-[30rem] lg:grid-cols-[0.85fr_1.15fr]">
+      {/* Visual panel */}
+      <div
+        className={`relative flex flex-col justify-between gap-10 border-b border-line p-8 sm:p-10 lg:border-r lg:border-b-0 ${
+          washes[index % washes.length]
+        }`}
+      >
+        <div className="flex items-start justify-between">
+          <span className="font-display text-7xl leading-none text-fg/15 sm:text-8xl">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-line bg-surface/80 text-accent shadow-soft backdrop-blur transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105">
+            <Icon size={26} aria-hidden="true" />
+          </span>
+        </div>
+        <div>
+          {project.subtitle && (
+            <p className="mb-2 text-xs font-medium tracking-wider text-subtle uppercase">{project.subtitle}</p>
+          )}
+          <p className="font-display text-3xl leading-tight text-fg italic sm:text-4xl">{project.tagline}</p>
+        </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-lg font-semibold text-fg">
-          {project.title}
-          {project.subtitle && <span className="font-normal text-muted"> · {project.subtitle}</span>}
-        </h3>
-        <p className="mt-1 text-sm text-accent">{project.tagline}</p>
+      {/* Details */}
+      <div className="flex flex-col p-8 sm:p-10">
+        <h3 className="font-display text-4xl leading-tight text-fg sm:text-5xl">{project.title}</h3>
 
-        <ul className="mt-5 space-y-3">
+        <ul className="mt-6 space-y-3">
           {project.points.map((point) => (
-            <li key={point} className="flex gap-3 text-sm leading-relaxed text-muted">
-              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-subtle" aria-hidden="true" />
+            <li key={point} className="flex gap-4 text-base leading-relaxed text-muted">
+              <span className="mt-3 h-px w-3 shrink-0 bg-accent" aria-hidden="true" />
               {point}
             </li>
           ))}
         </ul>
 
-        <TagList items={project.tech} className="mt-6" />
+        <TagList items={project.tech} className="mt-7" />
 
-        <div className="min-h-6 flex-1" aria-hidden="true" />
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
+        <div className="min-h-8 flex-1" aria-hidden="true" />
+        <div className="flex flex-wrap items-center gap-3 pt-2">
           <ProjectLink href={project.github} label="Code" Icon={GithubIcon} trackAs={`${project.title} · Code`} />
           <ProjectLink href={project.demo} label="Live demo" Icon={ExternalLink} trackAs={`${project.title} · Demo`} />
         </div>
@@ -86,24 +104,25 @@ function ProjectCard({ project, index }) {
 /** Compact card for the secondary "More projects" row. */
 function MiniProjectCard({ project }) {
   return (
-    <Card as="article" className="flex h-full flex-col p-6">
-      <h4 className="font-semibold text-fg">{project.title}</h4>
-      <p className="mt-1 text-sm text-accent">{project.tagline}</p>
+    <Card as="article" className="flex h-full flex-col p-7 hover:-translate-y-1">
+      <h4 className="font-display text-3xl text-fg">{project.title}</h4>
+      <p className="mt-1 text-sm font-medium text-accent">{project.tagline}</p>
       {project.points.map((point) => (
-        <p key={point} className="mt-3 text-sm leading-relaxed text-muted">
+        <p key={point} className="mt-4 text-base leading-relaxed text-muted">
           {point}
         </p>
       ))}
-      <TagList items={project.tech} className="mt-5" />
-      <div className="min-h-5 flex-1" aria-hidden="true" />
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-4">
+      <TagList items={project.tech} className="mt-6" />
+      <div className="min-h-6 flex-1" aria-hidden="true" />
+      <div className="flex flex-wrap items-center gap-3">
         <ProjectLink href={project.github} label="Code" Icon={GithubIcon} trackAs={`${project.title} · Code`} />
-        {hasLink(project.demo) && <ProjectLink href={project.demo} label="Live demo" Icon={ExternalLink} trackAs={`${project.title} · Demo`} />}
+        {hasLink(project.demo) && (
+          <ProjectLink href={project.demo} label="Live demo" Icon={ExternalLink} trackAs={`${project.title} · Demo`} />
+        )}
       </div>
     </Card>
   );
 }
-
 
 export function Projects() {
   const projects = useContent('projects');
@@ -112,23 +131,32 @@ export function Projects() {
   return (
     <Section
       id="projects"
-      index="04"
-      eyebrow="Projects"
-      title="Featured work."
+      eyebrow="Selected work"
+      title={
+        <>
+          Things I&apos;ve <em>built</em>.
+        </>
+      }
       intro="Selected projects across LLM applications, evaluation and production-style APIs."
     >
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {/* On large screens each card sticks a little lower than the last, so they stack as you scroll. */}
+      <ol className="space-y-8 lg:space-y-16">
         {featured.map((project, i) => (
-          <Reveal key={project.title} delay={i * 0.08} className="h-full">
-            <ProjectCard project={project} index={i} />
-          </Reveal>
+          <li key={project.title} className="lg:sticky" style={{ top: `${6.5 + i * 1.75}rem` }}>
+            <Reveal>
+              <ProjectCard project={project} index={i} />
+            </Reveal>
+          </li>
         ))}
-      </div>
+      </ol>
 
       {more.length > 0 && (
-        <div className="mt-14">
+        <div className="mt-24">
           <Reveal>
-            <h3 className="mb-5 font-mono text-xs tracking-wider text-subtle uppercase">More projects</h3>
+            <h3 className="mb-6 inline-flex items-center gap-3 text-sm font-medium text-accent">
+              <span className="h-px w-8 bg-accent" aria-hidden="true" />
+              More projects
+            </h3>
           </Reveal>
           <div className="grid gap-5 md:grid-cols-2">
             {more.map((project, i) => (

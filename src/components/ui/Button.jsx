@@ -1,17 +1,16 @@
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium transition-all duration-200 select-none whitespace-nowrap';
+  'inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium transition-all duration-200 select-none whitespace-nowrap active:scale-[0.98]';
 
 const variants = {
-  primary:
-    'bg-fg text-bg hover:opacity-90 shadow-[0_1px_0_0_rgb(255_255_255/0.1)_inset]',
+  primary: 'bg-fg text-bg shadow-soft hover:-translate-y-0.5 hover:bg-accent',
   secondary:
-    'border border-line-strong bg-surface text-fg hover:border-accent-ring hover:bg-surface-2',
+    'border border-line-strong bg-surface/80 text-fg backdrop-blur hover:-translate-y-0.5 hover:border-accent-ring hover:text-accent',
   ghost: 'text-muted hover:text-fg hover:bg-surface-2',
 };
 
 const sizes = {
-  sm: 'h-9 px-3.5',
-  md: 'h-11 px-5',
+  sm: 'h-9 px-4',
+  md: 'h-12 px-6',
 };
 
 const disabledStyle =

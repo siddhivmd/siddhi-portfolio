@@ -1,10 +1,8 @@
 export function Tag({ children, accent = false }) {
   return (
     <span
-      className={`inline-flex items-center rounded-md border px-2.5 py-1 font-mono text-xs leading-none transition-colors ${
-        accent
-          ? 'border-accent-ring/60 bg-accent-soft text-accent'
-          : 'border-line bg-surface-2 text-muted hover:border-line-strong hover:text-fg'
+      className={`inline-flex items-center rounded-full px-3 py-1.5 text-xs leading-none font-medium transition-colors ${
+        accent ? 'bg-accent-soft text-accent' : 'bg-surface-2 text-muted hover:text-fg'
       }`}
     >
       {children}

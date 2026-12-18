@@ -5,6 +5,7 @@ import { SiteDataProvider } from './context/SiteData';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { Hero } from './components/sections/Hero';
+import { TechMarquee } from './components/sections/TechMarquee';
 import { About } from './components/sections/About';
 import { Skills } from './components/sections/Skills';
 import { Experience } from './components/sections/Experience';
@@ -21,12 +22,13 @@ export default function App() {
     <SiteDataProvider>
     <MotionConfig reducedMotion="user">
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
-      <main id="main">
+      <main id="main" className="grain">
         <Hero />
+        <TechMarquee />
         <About />
-        <Skills />
         <Experience />
         <Projects />
+        <Skills />
         <Writing />
         <Education />
         <Contact />

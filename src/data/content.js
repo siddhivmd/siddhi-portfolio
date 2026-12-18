@@ -6,10 +6,10 @@
 
 export const hero = {
   eyebrow: 'Software Engineering Intern at Idyllic Services',
-  headline: 'Building Intelligent Solutions',
-  headlineAccent: 'Through Code.', // shown in the accent gradient
+  headline: 'I build LLM systems',
+  headlineAccent: 'you can actually measure.', // shown in the accent gradient
   intro:
-    "I'm Siddhi, a Software Engineering Intern with hands-on experience in Python, SQL, backend development, REST APIs and AI/ML applications. I enjoy building practical solutions that combine software engineering and intelligent technologies.",
+    "I'm Siddhi, a Python backend engineer. At Idyllic Services I build Flask APIs for hiring and workforce products. On my own time I build LLM tools and then test whether they work: prompting benchmarks, explainable classifiers and retrieval pipelines.",
 };
 
 export const about = {
@@ -29,48 +29,19 @@ export const about = {
 // `icon` must be a key of the icon map in src/components/sections/Skills.jsx
 export const skillGroups = [
   { title: 'Programming', icon: 'code', skills: ['Python', 'SQL', 'C++'] },
-  {
-    title: 'Backend Development',
-    icon: 'server',
-    skills: ['Flask', 'FastAPI', 'REST APIs', 'Backend Integration'],
-  },
+  { title: 'Backend Development', icon: 'server', skills: ['Flask', 'FastAPI', 'REST APIs', 'PostgreSQL'] },
   {
     title: 'Applied AI & LLM',
     icon: 'sparkles',
-    skills: [
-      'Prompt Engineering',
-      'RAG Systems',
-      'LangChain',
-      'LLM API Integration',
-      'AI Inference Pipelines',
-      'Structured Output Design',
-      'Automation Workflows',
-    ],
+    skills: ['RAG', 'LangChain', 'Vector Stores (ChromaDB, FAISS)', 'LLM-as-a-Judge Evaluation'],
   },
   {
     title: 'ML & NLP',
     icon: 'brain',
-    skills: [
-      'Machine Learning',
-      'Classification',
-      'Regression',
-      'Clustering',
-      'TF-IDF',
-      'Text Preprocessing',
-      'Model Evaluation',
-      'Keras',
-    ],
+    skills: ['PyTorch', 'Keras', 'Text Classification', 'SHAP Explainability', 'Model Evaluation'],
   },
-  {
-    title: 'Data & Analytics',
-    icon: 'chart',
-    skills: ['Pandas', 'NumPy', 'Matplotlib', 'Jupyter Notebook', 'Streamlit', 'Data Analysis'],
-  },
-  {
-    title: 'Cloud & Tools',
-    icon: 'cloud',
-    skills: ['AWS', 'Git', 'GitHub', 'VS Code', 'GitHub Copilot'],
-  },
+  { title: 'Data & Analytics', icon: 'chart', skills: ['Pandas', 'NumPy', 'Streamlit'] },
+  { title: 'Cloud & Tools', icon: 'cloud', skills: ['AWS', 'Git'] },
 ];
 
 export const experience = [
@@ -80,10 +51,9 @@ export const experience = [
     period: 'July 2026 – Present',
     current: true,
     points: [
-      'Contribute to backend development of production products, including applicant tracking and workforce management systems.',
-      'Work with Python and Flask REST APIs.',
-      'Collaborate with team members on feature development and debugging.',
-      'Assist with frontend and backend module integration.',
+      'Build and maintain Flask REST APIs behind two production products: an applicant tracking system and a workforce management platform.',
+      'Ship backend features with the team, from endpoint design through to wiring them into the frontend.',
+      'Debug and fix issues that cross the backend and frontend modules.',
     ],
     tech: ['Python', 'Flask', 'REST APIs'],
   },

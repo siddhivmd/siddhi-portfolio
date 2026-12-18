@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 /** Returns the id of the section currently in the middle band of the viewport. */
 export function useActiveSection(ids) {
-  const [active, setActive] = useState(ids[0]);
+  const [active, setActive] = useState(null);
 
   useEffect(() => {
     const elements = ids.map((id) => document.getElementById(id)).filter(Boolean);

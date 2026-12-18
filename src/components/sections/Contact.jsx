@@ -15,7 +15,7 @@ import { GithubIcon, LeetcodeIcon, LinkedinIcon, MediumIcon, XIcon } from '../ui
 const empty = { name: '', email: '', message: '', website: '' };
 
 const inputClass =
-  'w-full rounded-lg border bg-bg px-3.5 py-2.5 text-sm text-fg placeholder:text-subtle transition-colors focus:outline-none focus:ring-2';
+  'w-full rounded-xl border bg-bg px-4 py-3 text-base text-fg placeholder:text-subtle transition-colors focus:outline-none focus:ring-4';
 const inputState = (hasError) =>
   hasError
     ? 'border-red-500/60 focus:border-red-500 focus:ring-red-500/15'
@@ -82,10 +82,10 @@ function ContactForm() {
   if (status === 'sent') {
     return (
       <Card className="flex flex-col items-start p-6 sm:p-8" role="status">
-        <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-500">
+        <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sage/15 text-sage">
           <CheckCircle2 size={22} aria-hidden="true" />
         </span>
-        <h3 className="mt-5 text-lg font-semibold text-fg">Message received.</h3>
+        <h3 className="mt-5 font-display text-3xl text-fg">Message received.</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           Thanks, {normalizeContact(values).name.split(' ')[0]}. I&apos;ll get back to you at{' '}
           <span className="text-fg">{normalizeContact(values).email}</span>.
@@ -101,7 +101,7 @@ function ContactForm() {
   const { name: nameRule, message: msgRule } = CONTACT_LIMITS;
 
   return (
-    <Card as="form" onSubmit={onSubmit} noValidate className="relative p-6 sm:p-8">
+    <Card as="form" onSubmit={onSubmit} noValidate className="relative p-6 sm:p-10">
       {/* Honeypot: hidden from people and screen readers; bots that fill it are ignored. */}
       <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
         <label htmlFor="website">Website</label>
@@ -175,6 +175,17 @@ function ContactForm() {
   );
 }
 
+/** Italicizes the last word of an admin-editable heading, e.g. "Let's Build Something *Meaningful.*" */
+function withAccent(text = '') {
+  const i = text.trim().lastIndexOf(' ');
+  if (i < 0) return text;
+  return (
+    <>
+      {text.slice(0, i)} <em>{text.slice(i + 1)}</em>
+    </>
+  );
+}
+
 const stripProtocol = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 function ContactLink({ href, label, value, Icon, external }) {
@@ -183,16 +194,16 @@ function ContactLink({ href, label, value, Icon, external }) {
       href={href}
       {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
       onClick={() => trackEvent('link_click', label)}
-      className="group flex items-center gap-4 rounded-xl border border-line bg-surface px-4 py-3.5 transition-colors hover:border-accent-ring"
+      className="group flex items-center gap-4 rounded-2xl border border-line bg-surface px-4 py-3.5 transition-all hover:-translate-y-0.5 hover:border-accent-ring hover:shadow-soft"
     >
-      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-muted transition-colors group-hover:text-accent">
+      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-muted transition-colors group-hover:bg-accent-soft group-hover:text-accent">
         <Icon size={17} aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-xs text-subtle">{label}</span>
         <span className="block truncate text-sm font-medium text-fg">{value}</span>
       </span>
-      <ArrowUpRight size={16} className="shrink-0 text-subtle transition-colors group-hover:text-accent" aria-hidden="true" />
+      <ArrowUpRight size={16} className="shrink-0 text-subtle transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" aria-hidden="true" />
       {external && <span className="sr-only">(opens in a new tab)</span>}
     </a>
   );
@@ -209,7 +220,7 @@ export function Contact() {
   ].filter(Boolean);
 
   return (
-    <Section id="contact" index="06" eyebrow="Contact" title={contact.heading} intro={contact.description}>
+    <Section id="contact" eyebrow="Say hello" title={withAccent(contact.heading)} intro={contact.description}>
       <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
         <Reveal className="space-y-3">
           {channels.map((c) => (
