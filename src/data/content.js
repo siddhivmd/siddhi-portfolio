@@ -15,7 +15,7 @@ export const hero = {
 export const about = {
   paragraphs: [
     "I'm an engineering graduate with a background in Electronics and Telecommunication Engineering and Computer Science. My experience includes backend development, database operations, AI-powered applications and API integration.",
-    "Currently, I'm working as a Software Engineering Intern at Idyllic Services, contributing to backend development, feature integration and debugging.",
+    "Day to day at Idyllic Services, I work on the Flask backend of an applicant tracking system and a workforce management platform: building endpoints, wiring them into the frontend and debugging across both.",
     "I'm interested in building scalable software solutions, working with data-driven applications and continuously improving my engineering skills.",
   ],
   facts: [
@@ -98,10 +98,9 @@ export const projects = [
     tagline: 'Explainable moderation service on AWS',
     icon: 'shield',
     points: [
-      'Designed and deployed a production-style content moderation REST API on AWS.',
+      'Designed and deployed a content moderation REST API on AWS.',
       'Classifies text across 8 harmful categories with per-label confidence scores, built on DeBERTa-v3 and PyTorch.',
       'Uses SHAP to explain why each piece of content was flagged.',
-      'Incorporated model monitoring practices based on MLOps concepts.',
     ],
     tech: ['Python', 'DeBERTa-v3', 'PyTorch', 'SHAP', 'FastAPI', 'AWS'],
     github: 'https://github.com/siddhivmd/ClearSignal',
@@ -167,11 +166,11 @@ export const leadership = [
 ];
 
 export const contact = {
-  heading: "Let's Build Something Meaningful.",
+  heading: "Building with LLMs or Python? Let's talk.",
   description:
-    "I'm always open to connecting with developers, exploring interesting opportunities and discussing innovative ideas.",
+    "Whether you're hiring for backend or applied-AI work, building something with LLMs, or want to compare notes on evaluation, send a message here or reach me on any of these.",
 };
 
 export const footer = {
-  closingLine: 'Designed and built with curiosity and code.',
+  closingLine: 'Built with React, Vite and Tailwind CSS. Hosted on Vercel.',
 };

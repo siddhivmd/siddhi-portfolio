@@ -140,7 +140,7 @@ export function Projects() {
           Things I&apos;ve <em>built</em>.
         </>
       }
-      intro="Selected projects across LLM applications, evaluation and production-style APIs."
+      intro="LLM applications, the harnesses that evaluate them and the APIs that serve them."
     >
       {/* On large screens each card sticks a little lower than the last, so they stack as you scroll. */}
       <ol className="space-y-8 lg:space-y-16">

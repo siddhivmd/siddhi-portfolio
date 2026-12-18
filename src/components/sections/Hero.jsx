@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowRight, MapPin, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, MapPin } from 'lucide-react';
 import { useContent, useSiteSettings } from '../../context/SiteData';
 import { profile } from '../../data/site';
 import { ButtonLink } from '../ui/Button';
@@ -51,15 +51,6 @@ function Portrait({ eyebrow }) {
           Right now
         </p>
         <p className="mt-1 text-sm leading-snug font-medium text-fg">{eyebrow}</p>
-      </motion.div>
-
-      <motion.div
-        {...fadeUp(0.85)}
-        className="absolute top-10 -right-3 hidden rotate-3 items-center gap-2 rounded-full border border-line bg-surface/90 px-3.5 py-2 text-xs font-medium text-fg shadow-soft backdrop-blur sm:inline-flex lg:-right-6"
-        aria-hidden="true"
-      >
-        <Sparkles size={14} className="text-accent" />
-        Python · APIs · AI/ML
       </motion.div>
     </motion.figure>
   );
