@@ -128,6 +128,7 @@ function MiniProjectCard({ project }) {
 
 export function Projects() {
   const projects = useContent('projects');
+  const intros = useContent('sectionIntros');
   const featured = projects.filter((p) => !p.more);
   const more = projects.filter((p) => p.more);
   return (
@@ -140,7 +141,7 @@ export function Projects() {
           Things I&apos;ve <em>built</em>.
         </>
       }
-      intro="LLM applications, the harnesses that evaluate them and the APIs that serve them."
+      intro={intros.projects}
     >
       {/* On large screens each card sticks a little lower than the last, so they stack as you scroll. */}
       <ol className="space-y-8 lg:space-y-16">

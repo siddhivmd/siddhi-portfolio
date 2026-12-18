@@ -23,6 +23,7 @@ const tints = [
 
 export function Skills() {
   const skillGroups = useContent('skillGroups');
+  const intros = useContent('sectionIntros');
   return (
     <Section
       id="skills"
@@ -32,7 +33,7 @@ export function Skills() {
           The <em>toolkit</em> I reach for.
         </>
       }
-      intro="The languages, frameworks and tools I use to design, build and ship software."
+      intro={intros.skills}
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((group, i) => {

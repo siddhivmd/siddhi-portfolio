@@ -6,6 +6,7 @@ import { trackEvent } from '../../lib/publicApi';
 import { Section } from '../ui/Section';
 import { Reveal } from '../ui/Reveal';
 import { Card } from '../ui/Card';
+import { useContent } from '../../context/SiteData';
 import { MediumIcon } from '../ui/BrandIcons';
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
@@ -16,6 +17,7 @@ const dateFormat = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 
  */
 export function Writing() {
   const [posts, setPosts] = useState([]);
+  const intros = useContent('sectionIntros');
 
   useEffect(() => {
     let alive = true;
@@ -39,7 +41,7 @@ export function Writing() {
           Notes &amp; <em>writing</em>.
         </>
       }
-      intro="Notes on what I'm building and learning, published on Medium."
+      intro={intros.writing}
     >
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((post, i) => (

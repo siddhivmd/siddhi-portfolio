@@ -165,6 +165,14 @@ export const leadership = [
   },
 ];
 
+// Short intro shown beside a section's heading. Not editable in /admin yet: the
+// site_content key check in supabase/002_admin_features.sql would need 'sectionIntros'.
+export const sectionIntros = {
+  projects: 'LLM applications, the harnesses that evaluate them and the APIs that serve them.',
+  skills: 'The languages, frameworks and tools I use to design, build and ship software.',
+  writing: "Notes on what I'm building and learning, published on Medium.",
+};
+
 export const contact = {
   heading: "Building with LLMs or Python? Let's talk.",
   description:

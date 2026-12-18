@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+  Link-preview (Open Graph) image template: 1200x630, rendered to public/og-image.png.
+  Colors and fonts mirror src/index.css; keep them in step if the palette changes.
+
+  Render on Windows with headless Edge (Git Bash, from the repo root):
+    "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --disable-gpu \
+      --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 \
+      --virtual-time-budget=8000 --screenshot="$(cygpath -w "$PWD/public/og-image.png")" \
+      "file:///$(cygpath -m "$PWD/scripts/og-image/og.html")"
+  Then bump ?v= on the og:image and twitter:image URLs in index.html so LinkedIn/X refetch.
+--><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:#f8f5ef;color:#1d1a16;font-family:Geist,sans-serif;position:relative}
+.halo{position:absolute;right:-120px;top:-160px;width:760px;height:760px;border-radius:50%;background:radial-gradient(closest-side,rgb(180 83 42/.13),transparent)}
+.frame{position:absolute;inset:28px;border:1px solid rgb(41 32 22/.12);border-radius:28px}
+.left{position:absolute;left:88px;top:92px;width:650px}
+.hi{font-family:'Instrument Serif';font-style:italic;font-size:34px;color:#57514a}
+h1{font-family:'Instrument Serif';font-weight:400;font-size:96px;line-height:1;letter-spacing:-1.5px;margin-top:10px}
+.tag{font-family:'Instrument Serif';font-size:46px;line-height:1.08;margin-top:26px;color:#1d1a16}
+.tag em{color:#b4532a}
+.role{margin-top:28px;font-size:22px;font-weight:500;color:#57514a;letter-spacing:.2px}
+.foot{position:absolute;left:88px;bottom:66px;display:flex;align-items:center;gap:10px;font-size:20px;color:#7a7269}
+.dot{width:10px;height:10px;border-radius:50%;background:#5f7a63}
+.pic{position:absolute;right:92px;top:74px;width:320px;padding:9px;background:#fffdf9;border:1px solid rgb(41 32 22/.18);border-radius:999px 999px 34px 34px;box-shadow:0 20px 50px -20px rgb(41 32 22/.25)}
+.pic img{display:block;width:100%;height:470px;object-fit:cover;border-radius:999px 999px 26px 26px}
+</style></head><body>
+<div class="halo"></div><div class="frame"></div>
+<div class="left">
+<p class="hi">Hi, I'm Siddhi</p>
+<h1>Siddhi Deshpande</h1>
+<p class="tag">I build LLM systems<br><em>you can actually measure.</em></p>
+<p class="role">Python Backend Engineer · FastAPI · RAG · PyTorch</p>
+</div>
+<div class="foot"><span class="dot"></span>siddhivmd.vercel.app</div>
+<div class="pic"><img src="../../src/assets/siddhi-portrait.webp"></div>
+</body></html>
