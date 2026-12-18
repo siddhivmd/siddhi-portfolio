@@ -12,7 +12,7 @@ export const profile = {
   name: 'Siddhi Deshpande',
   firstName: 'Siddhi',
   shortTitle: 'Software Engineer',
-  title: 'Software Engineer | Python Developer | Backend & AI/ML Enthusiast',
+  title: 'Python Backend Engineer building LLM systems',
   location: 'Chhatrapati Sambhajinagar, Maharashtra, India',
   email: 'deshpandesiddhi13@gmail.com',
 };
