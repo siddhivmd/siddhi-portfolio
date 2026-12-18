@@ -10,11 +10,12 @@ import { GithubIcon } from '../ui/BrandIcons';
 
 const icons = { bot: Bot, clinic: Stethoscope, shield: ShieldCheck };
 
-// Each featured card gets its own soft color wash so the stack reads as distinct pieces of work.
+// Each featured card gets its own wash (clay, sage, mist) so the stack reads as distinct pieces of work.
 const washes = [
-  'bg-[radial-gradient(120%_90%_at_10%_0%,var(--accent-soft),transparent_60%),radial-gradient(90%_80%_at_100%_100%,rgb(95_122_99/0.16),transparent_60%)]',
-  'bg-[radial-gradient(120%_90%_at_90%_0%,rgb(95_122_99/0.2),transparent_60%),radial-gradient(90%_80%_at_0%_100%,var(--accent-soft),transparent_60%)]',
-  'bg-[radial-gradient(120%_100%_at_50%_0%,var(--accent-soft),transparent_65%),radial-gradient(80%_70%_at_0%_100%,rgb(180_140_60/0.14),transparent_60%)]',
+  // The first card sits on the clay Projects band, so its panel is a step deeper to stand apart.
+  { panel: 'bg-[color-mix(in_oklab,var(--wash-clay),var(--accent)_12%)]', ink: 'text-accent' },
+  { panel: 'bg-wash-sage', ink: 'text-sage' },
+  { panel: 'bg-wash-mist', ink: 'text-mist' },
 ];
 
 function ProjectLink({ href, label, Icon, trackAs }) {
@@ -52,19 +53,20 @@ function ProjectLink({ href, label, Icon, trackAs }) {
 
 function ProjectCard({ project, index }) {
   const Icon = icons[project.icon] ?? Bot;
+  const wash = washes[index % washes.length];
   return (
     <Card as="article" className="group grid overflow-hidden lg:min-h-[30rem] lg:grid-cols-[0.85fr_1.15fr]">
       {/* Visual panel */}
       <div
         className={`relative flex flex-col justify-between gap-10 border-b border-line p-8 sm:p-10 lg:border-r lg:border-b-0 ${
-          washes[index % washes.length]
+          wash.panel
         }`}
       >
         <div className="flex items-start justify-between">
           <span className="font-display text-7xl leading-none text-fg/15 sm:text-8xl">
             {String(index + 1).padStart(2, '0')}
           </span>
-          <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-line bg-surface/80 text-accent shadow-soft backdrop-blur transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105">
+          <span className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-line bg-surface/80 ${wash.ink} shadow-soft backdrop-blur transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105`}>
             <Icon size={26} aria-hidden="true" />
           </span>
         </div>
@@ -131,6 +133,7 @@ export function Projects() {
   return (
     <Section
       id="projects"
+      tone="clay"
       eyebrow="Selected work"
       title={
         <>

@@ -15,28 +15,37 @@
   --line-strong: rgb(41 32 22 / 0.18);
   --fg: #1d1a16;
   --muted: #57514a;
-  --subtle: #7a7269;
-  --accent: #b4532a;
-  --accent-soft: rgb(180 83 42 / 0.09);
-  --accent-ring: rgb(180 83 42 / 0.35);
+  --subtle: #6c655c;
+  --accent: #a64a24;
+  --accent-soft: rgb(166 74 36 / 0.09);
+  --accent-ring: rgb(166 74 36 / 0.35);
   --sage: #5f7a63;
+  --mist: #4b6782;
+  /* Pale washes for section bands and card tints: use sparingly (2-3 bands per page). */
+  --wash-clay: #f6e7dc;
+  --wash-sage: #e5ece3;
+  --wash-mist: #e4eaf0;
   --shadow: 0 1px 2px rgb(41 32 22 / 0.04), 0 12px 32px -12px rgb(41 32 22 / 0.14);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #14120f;
-  --surface: #1b1915;
-  --surface-2: #23201b;
+  --bg: #1a1814;
+  --surface: #23201b;
+  --surface-2: #2c2822;
   --line: rgb(255 244 230 / 0.08);
   --line-strong: rgb(255 244 230 / 0.15);
   --fg: #f3ede4;
   --muted: #b3aa9e;
-  --subtle: #8e867b;
+  --subtle: #9a9286;
   --accent: #e8875a;
   --accent-soft: rgb(232 135 90 / 0.11);
   --accent-ring: rgb(232 135 90 / 0.4);
   --sage: #9db89f;
+  --mist: #9fb6cd;
+  --wash-clay: #2b211b;
+  --wash-sage: #1e2620;
+  --wash-mist: #222426;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 16px 40px -16px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
@@ -54,6 +63,10 @@
   --color-accent-soft: var(--accent-soft);
   --color-accent-ring: var(--accent-ring);
   --color-sage: var(--sage);
+  --color-mist: var(--mist);
+  --color-wash-clay: var(--wash-clay);
+  --color-wash-sage: var(--wash-sage);
+  --color-wash-mist: var(--wash-mist);
   --shadow-soft: var(--shadow);
 
   --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;

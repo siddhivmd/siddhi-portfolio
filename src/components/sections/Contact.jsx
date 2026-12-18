@@ -220,7 +220,7 @@ export function Contact() {
   ].filter(Boolean);
 
   return (
-    <Section id="contact" eyebrow="Say hello" title={withAccent(contact.heading)} intro={contact.description}>
+    <Section id="contact" tone="mist" eyebrow="Say hello" title={withAccent(contact.heading)} intro={contact.description}>
       <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
         <Reveal className="space-y-3">
           {channels.map((c) => (

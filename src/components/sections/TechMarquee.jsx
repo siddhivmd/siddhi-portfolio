@@ -18,7 +18,7 @@ export function TechMarquee() {
   );
 
   return (
-    <div className="marquee mask-fade-x overflow-hidden border-y border-line bg-surface/50 py-6" aria-label="Technologies I work with">
+    <div className="marquee mask-fade-x overflow-hidden border-y border-line bg-wash-sage py-6" aria-label="Technologies I work with">
       <div className="marquee-track flex w-max">
         {row(false)}
         {row(true)}
