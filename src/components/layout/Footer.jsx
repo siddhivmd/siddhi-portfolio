@@ -44,7 +44,7 @@ export function Footer() {
               href={`mailto:${profile.email}`}
               className="group mt-3 inline-flex items-center gap-3 font-display text-5xl leading-none text-fg transition-colors hover:text-accent sm:text-7xl"
             >
-              Let&apos;s <em className="text-accent">talk</em>
+              Say <em className="text-accent">hello</em>
               <ArrowUpRight
                 className="h-10 w-10 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 sm:h-14 sm:w-14"
                 strokeWidth={1.5}
